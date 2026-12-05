@@ -4,6 +4,11 @@
   "outputDirectory": "public",
   "trailingSlash": false,
 
+  "redirects": [
+    { "source": "/decomytree", "destination": "https://decomytree.vitrincim.com", "permanent": false },
+    { "source": "/decomytree/:path*", "destination": "https://decomytree.vitrincim.com/:path*", "permanent": false }
+  ],
+
   "rewrites": [
     { "source": "/go/:slug", "destination": "/api/go/:slug" },
     { "source": "/stats", "destination": "/api/stats" },

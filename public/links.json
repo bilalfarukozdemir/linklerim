@@ -11,6 +11,17 @@
   },
   "links": [
     {
+      "slug": "decomytree",
+      "title": "Ağacını süsle, arkadaşların mesaj bıraksın",
+      "desc": "3D yılbaşı ağacı · mesajlar 25 Aralık'ta açılır",
+      "url": "https://decomytree.vitrincim.com",
+      "emoji": "🎄",
+      "en": {
+        "title": "Decorate my tree with friends",
+        "desc": "3D Christmas tree · messages open on Dec 25"
+      }
+    },
+    {
       "slug": "veyra-aksiyon",
       "title": "Gün 1'deki oyunu oyna",
       "desc": "Veyra · tarayıcıda, telefonda da açılır",
