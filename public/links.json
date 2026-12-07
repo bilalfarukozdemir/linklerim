@@ -80,6 +80,18 @@
       }
     },
     {
+      "slug": "ios-apps",
+      "title": "iOS Uygulamalarım",
+      "desc": "oyunlar ve araçlar · App Store",
+      "url": "https://apps.apple.com/tr/developer/bilal-faruk-ozdemir/id6832350329",
+      "icon": "/icons/apple.svg",
+      "emoji": "",
+      "en": {
+        "title": "My iOS Apps",
+        "desc": "games and tools · App Store"
+      }
+    },
+    {
       "slug": "youtube",
       "title": "YouTube",
       "desc": "@bilaldevlog · devlog videoları",
