@@ -207,3 +207,50 @@ test("hidden link sayfada görünmese de yönlendirir ve sayılır", async () =>
 	assert.equal(response.headers.get("location"), "https://link.ornek.com/");
 	assert.equal(db.batches.length, 1);
 });
+
+test("mağaza hedefi: Apple cihazı ios'a, Android android'e, diğerleri url'e gider", async () => {
+	const { pickTarget } = await import("../lib/go.js");
+	const { normalizeLink } = await import("../lib/links.js");
+	const link = normalizeLink({
+		slug: "raf-oyun",
+		title: "Oyun",
+		url: "https://ornek.com/oyun",
+		ios: "https://apps.apple.com/app/id1",
+		android: "https://play.google.com/store/apps/details?id=a.b",
+	});
+	const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36";
+	const IPAD_MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/17.5 Safari/605.1.15";
+	const WINDOWS = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36";
+	assert.equal(pickTarget(link, IPHONE), link.ios);
+	assert.equal(pickTarget(link, IPAD_MAC), link.ios);
+	assert.equal(pickTarget(link, ANDROID), link.android);
+	assert.equal(pickTarget(link, WINDOWS), link.url);
+	assert.equal(pickTarget(link, null), link.url);
+	// Yalnız android alanı varsa iPhone url'e düşer.
+	const yalnizPlay = normalizeLink({ slug: "x", title: "X", url: "https://ornek.com", android: link.android });
+	assert.equal(pickTarget(yalnizPlay, IPHONE), "https://ornek.com");
+	assert.equal(pickTarget(yalnizPlay, ANDROID), link.android);
+	// Güvensiz mağaza adresi düşer.
+	const kotu = normalizeLink({ slug: "y", title: "Y", url: "https://ornek.com", ios: "javascript:alert(1)" });
+	assert.equal(kotu.ios, undefined);
+	assert.equal(pickTarget(kotu, IPHONE), "https://ornek.com");
+});
+
+test("handleGo: iPhone isteği ios hedefine 302 döner", async () => {
+	const onceki = globalThis.fetch;
+	globalThis.fetch = async () =>
+		new Response(
+			JSON.stringify({
+				links: [{ slug: "raf", title: "Raf", url: "https://ornek.com", ios: "https://apps.apple.com/app/id1" }],
+			}),
+			{ headers: { "content-type": "application/json" } },
+		);
+	try {
+		const request = new Request(`${BASE}/go/raf`, { headers: { "user-agent": IPHONE } });
+		const response = await handleGo({ request, db: null, slug: "raf", baseUrl: BASE });
+		assert.equal(response.status, 302);
+		assert.equal(response.headers.get("location"), "https://apps.apple.com/app/id1");
+	} finally {
+		globalThis.fetch = onceki;
+	}
+});

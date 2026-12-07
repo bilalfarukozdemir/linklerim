@@ -266,6 +266,7 @@ Sayfadaki her şey `public/links.json`'dan gelir. Telefondan:
 | `links[].active` | – | `false` → sayfada görünmez, `/go/<slug>` 404 verir; tık geçmişi `/stats`'ta arşiv olarak kalır |
 | `links[].en` | – | İngilizce çeviri: `{ "title": "…", "desc": "…" }`. Tarayıcı dili Türkçe olmayana sayfa İngilizce açılır; sağ üstteki EN/TR tuşuyla değişir, seçim cihazda (`localStorage`) hatırlanır ve `/takvim` da aynı dili kullanır (İngilizce sayfadan gelen talep Telegram'da "🌐 İngilizce sayfadan" diye işaretlenir; dil D1'e yazılmaz). Çevirisi olmayan alan Türkçesiyle görünür |
 | `links[].hidden` | – | `true` → sayfada görünmez ama `/go/<slug>` çalışır ve tık sayılır. Sosyal medya bio linklerinin hangi platformdan geldiğini ayırmak için (`bio-instagram` gibi, hedef sayfanın kendisi) |
+| `links[].ios` / `links[].android` | – | İsteğe bağlı mağaza adresi. `/go/<slug>` iPhone, iPad ve Mac'ten gelene `ios`, Android'den gelene `android` hedefini verir; diğer herkes ve alan yoksa `url`. User-agent yalnız seçim için okunur, saklanmaz |
 
 Linklerin **sırası** dosyadaki sıradır. Geçersiz kayıtlar (eksik alan,
 `javascript:` gibi şema) sessizce atlanır — sayfa bozulmaz.
