@@ -11,7 +11,22 @@
   },
   "links": [
     {
+      "slug": "kingdom",
+      "title": "Kingdom Deliverance",
+      "desc": "son kaleyi savun · Android ve iPhone",
+      "url": "https://vitrincim.com/isler/kingdom-deliverance",
+      "ios": "https://apps.apple.com/app/id6832350327",
+      "android": "https://play.google.com/store/apps/details?id=com.ironcoreapps.towerdefence",
+      "icon": "/icons/kingdom.png",
+      "emoji": "🏰",
+      "iconFull": true,
+      "en": {
+        "desc": "defend the last castle · Android and iPhone"
+      }
+    },
+    {
       "slug": "decomytree",
+      "hidden": true,
       "title": "Ağacını süsle, arkadaşların mesaj bıraksın",
       "desc": "3D yılbaşı ağacı · mesajlar 25 Aralık'ta açılır",
       "url": "https://decomytree.vitrincim.com",
